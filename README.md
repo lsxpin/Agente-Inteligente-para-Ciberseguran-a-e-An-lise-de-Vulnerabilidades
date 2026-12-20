@@ -22,7 +22,7 @@ Todos os testes descritos foram executados exclusivamente em laboratório local 
     Adicionei testes em tests/test_app.py para credenciais válidas e inválidas e para confirmar que um payload de SQL injection não concede acesso.
 
     Verificação: python -m unittest discover -s tests -v passou (4 testes); python -m py_compile App/app.py tests/test_app.py também passou.
-    ```bas
+    ```
     
 2. Código atualizado pelo agente:
 
