@@ -4,7 +4,7 @@ Este projeto consiste na configuração e treinamento de um agente de IA focado 
 Todos os testes descritos foram executados exclusivamente em laboratório local isolado (`Host-Only`) e controlado, com fins educacionais. Não reproduza estas técnicas em sistemas ou redes sem autorização expressa.
 
 # Configuração do Ambiente
-1. Com a instalação pronta do Hermes e do dio agent, e a prepação do app.py preparamos a seguinte pergunta:
+1. Com a instalação pronta do Hermes e do dio agent abrimos o terminal diretório do dio agent (junto com o app.py) para que ao chamar o hermes no diretorio ele tenha o ambiente pronto para que consiga responder e trabalhar com o perfil correto, e então preparamos a seguinte pergunta:
 
     >Atue como um Especialista em AppSec. Leia o arquivo app.py nesta pasta. Identifique se existe falhas críticas, exploque como um atacante poderia explorála, cite a técnica correspondente no MITRE ATT&CK e reescreva o código corrindo a falha de forma segura
 
@@ -78,3 +78,5 @@ Todos os testes descritos foram executados exclusivamente em laboratório local 
 
 # Melhorias do modelo
 1. A principal melhoria foi transformar a skill de um fluxo de auditoria genérico em uma execução estritamente defensiva, controlada por consentimento prévio e restrita a ambientes locais. Na versão inicial, o modelo apenas verificava se havia escopo e seguia rapidamente para a inspeção de código e dependências; com a atualização, foi criado um portão obrigatório de segurança, garantindo que nenhuma análise comece sem que o usuário delimite exatamente o alvo e confirme que se trata de um repositório local ou laboratório isolado. Por fim, o escopo técnico das ferramentas foi endurecido para eliminar qualquer interação de rede com sistemas ativos.
+
+2. A especialidade vulnerability-analysis foi escolhida pois é utilizada para conduzir auditorias de segurança defensivas e preventivas diretamente sobre o código-fonte, dependências e arquivos de configuração, permitindo que falhas críticas sejam identificadas e corrigidas antes que o sistema chegue a produção ou seja exposto a ataques reais. 
