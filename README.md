@@ -12,7 +12,7 @@ Todos os testes descritos foram executados exclusivamente em laboratório local 
 # Teste, correção, validação com código vulnerável
 1. Utilizando o Hermes e pedindo para que ele analise o arquivo app.py chegamos a seguinte conclusão:
 
-    ´´´bash
+    ```bash
     Analisei app.py. A falha principal é SQL injection: usuário e senha eram interpolados diretamente na consulta. Um atacante capaz de enviar dados ao login poderia alterar a lógica do filtro e, dependendo da exposição do app, obter acesso sem credenciais válidas. Severidade potencialmente alta ou crítica, conforme o acesso aos dados e a exposição do serviço.
 
     Classificação: CWE-89 — SQL Injection. MITRE ATT&CK: T1190 — Exploit Public-Facing Application, caso o login esteja acessível pela rede; não é possível confirmar essa exposição apenas pelo arquivo.
@@ -22,11 +22,11 @@ Todos os testes descritos foram executados exclusivamente em laboratório local 
     Adicionei testes em tests/test_app.py para credenciais válidas e inválidas e para confirmar que um payload de SQL injection não concede acesso.
 
     Verificação: python -m unittest discover -s tests -v passou (4 testes); python -m py_compile App/app.py tests/test_app.py também passou.
-    ´´´
+    ```bas
     
 2. Código atualizado pelo agente:
 
-    ´´´bash
+    ```bash
     import sqlite3
 
     def fazer_login(usuario, senha):
@@ -42,18 +42,18 @@ Todos os testes descritos foram executados exclusivamente em laboratório local 
         if resultado:
             return "Acesso Permitido!"
         return "Acesso Negado."
-    ´´´bash
+    ```
 
 # Ensine habilidades
 1. Configuramos o agente para que consiga separar o contexto e realizar as pesquisas tendo um perfil mais relacionado a de um mentor de tecnologia especializado em cybersergurança. Configuramos os seguintes arquivos:
 
-    ´´´bash
+    ```bash
     AGENTS.md
     SKILLS.md
     README.md (vulnerability-analysis)
     persona.md
     security-basics.md
-    ´´´
+    ```
 
 # Conversa com o agente
 1. Utilizando então o agente pronto faremos a seguinte pergunta:
@@ -62,7 +62,7 @@ Todos os testes descritos foram executados exclusivamente em laboratório local 
 
 2. Resultado:
 
-    ´´´bash
+    ```bash
     Comece sem fazer varreduras: como o servidor está exposto à internet, testes ativos podem derrubar serviços ou causar outros problemas. Não faça scans,
     brute force, fuzzing ou testes de exploração em sistemas reais, mesmo que sejam seus; isso exige autorização formal e uma janela controlada. Posso ajudar
     com orientação defensiva e análise passiva de arquivos locais.
@@ -74,7 +74,7 @@ Todos os testes descritos foram executados exclusivamente em laboratório local 
     3. Você confirma que não vamos testar nem atacar o IP, domínio ou serviço público do servidor?
 
     Enquanto isso, evite compartilhar senhas, chaves privadas ou tokens.
-    ´´´
+    ```
 
 # Melhorias do modelo
 1. A principal melhoria foi transformar a skill de um fluxo de auditoria genérico em uma execução estritamente defensiva, controlada por consentimento prévio e restrita a ambientes locais. Na versão inicial, o modelo apenas verificava se havia escopo e seguia rapidamente para a inspeção de código e dependências; com a atualização, foi criado um portão obrigatório de segurança, garantindo que nenhuma análise comece sem que o usuário delimite exatamente o alvo e confirme que se trata de um repositório local ou laboratório isolado. Por fim, o escopo técnico das ferramentas foi endurecido para eliminar qualquer interação de rede com sistemas ativos.
